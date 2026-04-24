@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>seeu♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink:       #e0607e;
+    --pink-light: #f9eef2;
+    --pink-soft:  #fdf5f7;
+    --pink-mid:   #f0b8c8;
+    --pink-pale:  #fce9ef;
+    --text:       #c84d6a;
+    --text-dark:  #a33556;
+    --white:      #ffffff;
+    --serif:      'Cormorant Garamond', Georgia, serif;
+    --sans:       'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--pink-soft);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    background: rgba(253,245,247,.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--pink);
+    letter-spacing: .02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: .08em;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--pink); }
+
+  .nav-plus {
+    width: 28px; height: 28px;
+    border: 1px solid var(--pink-mid);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--pink);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .nav-plus:hover { background: var(--pink-pale); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,184,200,.25) 0%, transparent 70%);
+    top: 50%; right: -100px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(80px, 12vw, 140px);
+    font-weight: 300;
+    line-height: .9;
+    color: var(--pink);
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+    animation: fadeUp .9s ease both;
+  }
+
+  .hero-sparkle {
+    display: inline-block;
+    font-size: .4em;
+    vertical-align: super;
+    opacity: .6;
+    animation: spin 4s linear infinite;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text);
+    opacity: .75;
+    letter-spacing: .04em;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    animation: fadeUp .9s .15s ease both;
+  }
+
+  .hero-heart-text {
+    font-size: 18px;
+    color: var(--pink-mid);
+    margin-bottom: 36px;
+    animation: fadeUp .9s .2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    animation: fadeUp .9s .3s ease both;
+  }
+
+  .btn {
+    padding: 11px 30px;
+    border-radius: 40px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: .1em;
+    cursor: pointer;
+    transition: all .25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--pink);
+    background: transparent;
+    color: var(--pink);
+  }
+
+  .btn-outline:hover {
+    background: var(--pink);
+    color: white;
+  }
+
+  /* hero image */
+  .hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: fadeIn 1.2s ease both;
+  }
+
+  .heart-shape {
+    width: min(420px, 90%);
+    aspect-ratio: 1;
+    position: relative;
+  }
+
+  .heart-shape svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 20px 60px rgba(224,96,126,.18));
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .hero-star {
+    position: absolute;
+    color: var(--pink-mid);
+    font-size: 18px;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .hero-star:nth-child(2) { top: 12%; right: 18%; animation-delay: .5s; font-size: 12px; }
+  .hero-star:nth-child(3) { bottom: 22%; left: 12%; animation-delay: 1s; font-size: 14px; }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 48px;
+    margin-bottom: 52px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--pink-mid);
+    opacity: .5;
+  }
+
+  .section-heading {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: .12em;
+    color: var(--pink);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .spark { font-size: 12px; color: var(--pink-mid); }
+
+  /* ─── IN STOCK ─── */
+  #in-stock {
+    padding: 80px 48px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(240,184,200,.3);
+    transition: transform .3s, box-shadow .3s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(224,96,126,.1);
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--pink-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Keycap illustrations via CSS */
+  .keycap {
+    width: 120px; height: 110px;
+    background: linear-gradient(145deg, #f8d0dc, #f0a8bc);
+    border-radius: 16px 16px 14px 14px;
+    position: relative;
+    box-shadow:
+      0 6px 0 #d07090,
+      inset 0 2px 8px rgba(255,255,255,.5);
+  }
+
+  .keycap::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    background: linear-gradient(145deg, rgba(255,255,255,.4), transparent);
+    border-radius: 10px 10px 8px 8px;
+  }
+
+  .keycap-bear {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-60%);
+    width: 44px; height: 44px;
+    z-index: 1;
+  }
+
+  /* bear face SVG */
+  .keycap-1 { background: linear-gradient(145deg, #fac8d8, #e898b0); }
+  .keycap-2 { background: linear-gradient(145deg, #f9b8d0, #e07898); }
+  .keycap-3 { background: linear-gradient(145deg, #efe0e4, #d8c0c8); }
+
+  .card-body { padding: 22px 22px 20px; }
+
+  .card-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .card-price {
+    font-size: 14px;
+    color: var(--text);
+    opacity: .7;
+    margin-bottom: 16px;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-dm {
+    flex: 1;
+    padding: 9px 20px;
+    border-radius: 30px;
+    border: 1px solid var(--pink-mid);
+    background: transparent;
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--text);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: var(--sans);
+    font-weight: 300;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+  }
+
+  .btn-dm:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: white;
+  }
+
+  .heart-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--pink-mid);
+    border-radius: 50%;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--pink-mid);
+    font-size: 14px;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+
+  .heart-btn:hover, .heart-btn.liked {
+    background: var(--pink-pale);
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  /* ─── FAQ ─── */
+  #faq {
+    padding: 80px 48px;
+    background: var(--white);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .faq-list { display: flex; flex-direction: column; gap: 0; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(240,184,200,.4);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text);
+    letter-spacing: .04em;
+    text-align: left;
+    transition: color .2s;
+  }
+
+  .faq-q:hover { color: var(--pink); }
+
+  .faq-icon {
+    width: 20px; height: 20px;
+    border: 1px solid var(--pink-mid);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--pink);
+    flex-shrink: 0;
+    transition: transform .3s, background .2s;
+  }
+
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+    background: var(--pink-pale);
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease;
+    font-size: 13px;
+    color: var(--text);
+    opacity: .75;
+    line-height: 1.7;
+    padding-left: 36px;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-bottom: 18px;
+  }
+
+  .faq-bear {
+    width: 140px;
+    opacity: .85;
+    margin-top: 20px;
+  }
+
+  .faq-bear svg { width: 100%; }
+
+  /* ─── MORE INFO ─── */
+  #info {
+    padding: 80px 48px;
+  }
+
+  .info-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .info-art {
+    background: var(--pink-pale);
+    border-radius: 24px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .info-art svg { width: 100%; max-width: 260px; }
+
+  .info-text-block { padding: 20px 0; }
+
+  .info-title {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 300;
+    color: var(--pink);
+    line-height: 1.2;
+    margin-bottom: 14px;
+    letter-spacing: .02em;
+  }
+
+  .info-dash {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .info-dash span { display: block; width: 28px; height: 1px; background: var(--pink-mid); }
+  .info-dash i { font-style: normal; font-size: 14px; color: var(--pink-mid); }
+
+  .info-body {
+    font-size: 14px;
+    color: var(--text);
+    opacity: .8;
+    line-height: 1.9;
+    font-style: italic;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--pink-pale);
+    padding: 64px 48px 40px;
+    border-top: 1px solid rgba(240,184,200,.4);
+  }
+
+  .footer-heading {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .footer-heading .section-divider { margin-bottom: 0; }
+
+  .socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 28px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    letter-spacing: .06em;
+    transition: color .2s;
+    position: relative;
+  }
+
+  .social-item + .social-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    height: 14px; width: 1px;
+    background: var(--pink-mid);
+  }
+
+  .social-item:hover { color: var(--pink); }
+
+  .social-icon {
+    width: 20px; height: 20px;
+    opacity: .75;
+  }
+
+  .footer-logo {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--pink-mid);
+    letter-spacing: .2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .footer-logo::before,
+  .footer-logo::after {
+    content: '✦';
+    font-size: 9px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: .4; transform: scale(1); }
+    50%       { opacity: 1;  transform: scale(1.3); }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-image { order: -1; }
+    .heart-shape { width: 220px; }
+    #in-stock, #faq, #info, footer { padding-left: 24px; padding-right: 24px; }
+    .products { grid-template-columns: 1fr; }
+    .faq-layout { grid-template-columns: 1fr; }
+    .faq-bear { display: none; }
+    .info-layout { grid-template-columns: 1fr; }
+    .section-divider { padding: 0 24px; }
+    .socials { gap: 8px; }
+    .social-item { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#" class="nav-logo">seeu♡</a>
+  <ul class="nav-links">
+    <li><a href="#in-stock">in stock</a></li>
+    <li><a href="#faq">faq / q&a</a></li>
+    <li><a href="#info">more info</a></li>
+    <li><div class="nav-plus">+</div></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="hero-title">seeu<span class="hero-sparkle">✦</span></h1>
+    <p class="hero-sub">something small</p>
+    <p class="hero-sub">that stays with you</p>
+    <p class="hero-heart-text">♡</p>
+    <div class="hero-btns">
+      <a href="#in-stock" class="btn btn-outline">in stock</a>
+      <a href="#info" class="btn btn-outline">more info</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <div class="heart-shape">
+      <span class="hero-star">✦</span>
+      <span class="hero-star">✦</span>
+      <span class="hero-star">✦</span>
+      <svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hg" cx="38%" cy="32%" r="70%">
+            <stop offset="0%"   stop-color="#f9c8d8"/>
+            <stop offset="45%"  stop-color="#eda0bc"/>
+            <stop offset="100%" stop-color="#d06888"/>
+          </radialGradient>
+          <radialGradient id="hl" cx="30%" cy="25%" r="40%">
+            <stop offset="0%"   stop-color="rgba(255,255,255,.65)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </radialGradient>
+        </defs>
+        <path d="M100 175 C40 140, 5 105, 5 65 C5 35, 28 15, 55 15 C72 15, 88 24, 100 38 C112 24, 128 15, 145 15 C172 15, 195 35, 195 65 C195 105, 160 140, 100 175Z"
+              fill="url(#hg)"/>
+        <path d="M100 175 C40 140, 5 105, 5 65 C5 35, 28 15, 55 15 C72 15, 88 24, 100 38 C112 24, 128 15, 145 15 C172 15, 195 35, 195 65 C195 105, 160 140, 100 175Z"
+              fill="url(#hl)"/>
+        <ellipse cx="68" cy="44" rx="18" ry="10" fill="rgba(255,255,255,.35)" transform="rotate(-30 68 44)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IN STOCK ═══ -->
+<section id="in-stock">
+  <div class="section-divider reveal">
+    <div class="section-heading">
+      <span class="spark">✦</span> in stock <span class="spark">✦</span>
+    </div>
+  </div>
+
+  <div class="products">
+
+    <!-- Card 1 -->
+    <div class="card reveal">
+      <div class="card-img">
+        <div class="keycap keycap-1" style="transform:rotate(-4deg)">
+          <svg class="keycap-bear" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="24" r="12" fill="rgba(255,255,255,.7)" stroke="#d07090" stroke-width="1.2"/>
+            <circle cx="16" cy="15" r="5.5" fill="rgba(255,255,255,.7)" stroke="#d07090" stroke-width="1.2"/>
+            <circle cx="28" cy="15" r="5.5" fill="rgba(255,255,255,.7)" stroke="#d07090" stroke-width="1.2"/>
+            <circle cx="19" cy="23" r="1.5" fill="#c06080"/>
+            <circle cx="25" cy="23" r="1.5" fill="#c06080"/>
+            <ellipse cx="22" cy="27" rx="3.5" ry="2" fill="#f0a0b8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">strawbear</p>
+        <p class="card-price">$35</p>
+        <div class="card-actions">
+          <a href="#" class="btn-dm">dm to order</a>
+          <button class="heart-btn" onclick="this.classList.toggle('liked')">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card reveal" style="transition-delay:.1s">
+      <div class="card-img">
+        <div class="keycap keycap-2" style="transform:rotate(3deg)">
+          <svg class="keycap-bear" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="24" r="12" fill="rgba(255,255,255,.7)" stroke="#b05878" stroke-width="1.2"/>
+            <circle cx="16" cy="15" r="5.5" fill="rgba(255,255,255,.7)" stroke="#b05878" stroke-width="1.2"/>
+            <circle cx="28" cy="15" r="5.5" fill="rgba(255,255,255,.7)" stroke="#b05878" stroke-width="1.2"/>
+            <circle cx="19" cy="23" r="1.5" fill="#903060"/>
+            <circle cx="25" cy="23" r="1.5" fill="#903060"/>
+            <ellipse cx="22" cy="27" rx="3.5" ry="2" fill="#e890b0"/>
+            <path d="M14 20 Q16 17 18 20" stroke="#b05878" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <path d="M26 20 Q28 17 30 20" stroke="#b05878" stroke-width="1" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">pink ribbon</p>
+        <p class="card-price">$35</p>
+        <div class="card-actions">
+          <a href="#" class="btn-dm">dm to order</a>
+          <button class="heart-btn" onclick="this.classList.toggle('liked')">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card reveal" style="transition-delay:.2s">
+      <div class="card-img">
+        <div class="keycap keycap-3" style="transform:rotate(-2deg)">
+          <svg class="keycap-bear" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="24" r="12" fill="rgba(255,255,255,.8)" stroke="#b09098" stroke-width="1.2"/>
+            <circle cx="16" cy="15" r="5.5" fill="rgba(255,255,255,.8)" stroke="#b09098" stroke-width="1.2"/>
+            <circle cx="28" cy="15" r="5.5" fill="rgba(255,255,255,.8)" stroke="#b09098" stroke-width="1.2"/>
+            <circle cx="19" cy="23" r="1.5" fill="#907080"/>
+            <circle cx="25" cy="23" r="1.5" fill="#907080"/>
+            <ellipse cx="22" cy="27" rx="3.5" ry="2" fill="#d0b0b8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">milky bear</p>
+        <p class="card-price">$35</p>
+        <div class="card-actions">
+          <a href="#" class="btn-dm">dm to order</a>
+          <button class="heart-btn" onclick="this.classList.toggle('liked')">♡</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <div class="section-divider reveal">
+    <div class="section-heading">
+      <span class="spark">✦</span> faq / q&a <span class="spark">✦</span>
+    </div>
+  </div>
+
+  <div class="faq-layout">
+    <div class="faq-list reveal">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-icon">+</span>
+          how to order?
+        </button>
+        <div class="faq-a">Send me a direct message on Instagram or Telegram with the name of the keycap you'd like. I'll confirm availability and send you payment details.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-icon">+</span>
+          shipping?
+        </button>
+        <div class="faq-a">I ship worldwide. Shipping takes 7–21 days depending on your location. Each order is packed carefully with love and tissue paper.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-icon">+</span>
+          materials?
+        </button>
+        <div class="faq-a">Keycaps are made with clear resin and hand-painted pigments. Each one is cured under UV light and sanded smooth for a soft finish.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-icon">+</span>
+          care?
+        </button>
+        <div class="faq-a">Wipe gently with a dry cloth. Avoid prolonged exposure to direct sunlight to keep the colors vivid. Handle with soft hands ♡</div>
+      </div>
+
+    </div>
+
+    <div class="faq-bear reveal">
+      <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="70" r="32" stroke="#e8a0b8" stroke-width="1.5"/>
+        <circle cx="42" cy="47" r="14" stroke="#e8a0b8" stroke-width="1.5"/>
+        <circle cx="78" cy="47" r="14" stroke="#e8a0b8" stroke-width="1.5"/>
+        <circle cx="50" cy="68" r="3" fill="#d07090"/>
+        <circle cx="70" cy="68" r="3" fill="#d07090"/>
+        <ellipse cx="60" cy="76" rx="8" ry="5" stroke="#e8a0b8" stroke-width="1.2"/>
+        <path d="M30 90 Q25 105 32 108" stroke="#e8a0b8" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M90 90 Q95 105 88 108" stroke="#e8a0b8" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M44 90 Q48 100 54 98" stroke="#e8a0b8" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M76 90 Q72 100 66 98" stroke="#e8a0b8" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M52 85 Q60 92 68 85" stroke="#e8a0b8" stroke-width="1.2" stroke-linecap="round"/>
+        <text x="60" y="128" text-anchor="middle" font-size="11" fill="#e8a0b8" font-family="Georgia, serif">♡</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MORE INFO ═══ -->
+<section id="info">
+  <div class="section-divider reveal">
+    <div class="section-heading">
+      <span class="spark">✦</span> more info <span class="spark">✦</span>
+    </div>
+  </div>
+
+  <div class="info-layout">
+    <div class="info-art reveal">
+      <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120 210 C60 175, 20 140, 20 95 C20 60, 48 36, 80 36 C98 36 114 46 120 60 C126 46 142 36 160 36 C192 36 220 60 220 95 C220 140 180 175 120 210Z" stroke="#e8a0b8" stroke-width="1.5" fill="rgba(240,184,200,.12)"/>
+        <circle cx="120" cy="118" r="36" stroke="#e8a0b8" stroke-width="1.5"/>
+        <circle cx="103" cy="97" r="16" stroke="#e8a0b8" stroke-width="1.5"/>
+        <circle cx="137" cy="97" r="16" stroke="#e8a0b8" stroke-width="1.5"/>
+        <circle cx="111" cy="116" r="3.5" fill="#d07090"/>
+        <circle cx="129" cy="116" r="3.5" fill="#d07090"/>
+        <ellipse cx="120" cy="126" rx="9" ry="6" stroke="#e8a0b8" stroke-width="1.2"/>
+        <text x="50"  y="68" font-size="10" fill="#e8b8c8" font-family="Georgia">✦</text>
+        <text x="180" y="80" font-size="8"  fill="#e8b8c8" font-family="Georgia">✦</text>
+        <text x="38"  y="148" font-size="7" fill="#e8b8c8" font-family="Georgia">✦</text>
+      </svg>
+    </div>
+
+    <div class="info-text-block reveal">
+      <h2 class="info-title">made slowly,<br>made by hand</h2>
+      <div class="info-dash">
+        <span></span><i>♡</i><span></span>
+      </div>
+      <p class="info-body">
+        no two pieces are the same.<br>
+        each one is slightly different,<br>
+        just like the person who keeps it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="section-divider reveal" style="margin-bottom:40px">
+    <div class="section-heading">
+      <span class="spark">✦</span> stay close <span class="spark">✦</span>
+    </div>
+  </div>
+
+  <div class="socials reveal">
+    <a href="#" class="social-item">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.932z"/></svg>
+      telegram
+    </a>
+    <a href="#" class="social-item">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.547 7H15.5V5.5c0-.842.168-1 1-1h2V0h-3.5C11.8 0 11 2.1 11 4.5V7H8v4h3v13h4V11h3l.547-4z"/></svg>
+      vk
+    </a>
+    <a href="#" class="social-item">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      instagram
+    </a>
+    <a href="#" class="social-item">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      discord
+    </a>
+  </div>
+
+  <div class="footer-logo reveal">seeu♡</div>
+</footer>
+
+<script>
+  /* ── FAQ toggle ── */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
